@@ -116,3 +116,7 @@ npm run bench   # latency + duplicate-rate benchmark -> bench/results.md
 
 - Only successful completions are cached. A JSON-RPC-level error (the underlying server crashing, the connection dropping) is recorded as `failed`, which makes the key reservable again — so a real retry after a real failure actually re-executes, matching Stripe's idempotency-key semantics.
 - No telemetry or phone-home in the default build.
+
+## Write-up
+
+[mcp tool calls have no retry story, so i built one](http://krish-shah.vercel.app/blog/2026-08-06-mcp-idempotent) — the longer version of this README, with the design decisions and the actual benchmark run.
