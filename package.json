@@ -1,0 +1,52 @@
+{
+  "name": "mcp-idempotent",
+  "version": "0.1.0",
+  "description": "Transparent idempotency-key deduplication proxy for MCP tool calls",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "mcp-idempotent": "./dist/bin/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./store/redis": {
+      "types": "./dist/store/redis.d.ts",
+      "import": "./dist/store/redis.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "dev": "tsx bin/cli.ts -- tsx demo/server.ts",
+    "demo": "tsx demo/run.ts",
+    "bench": "tsx bench/run.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0"
+  },
+  "optionalDependencies": {
+    "ioredis": "^6.0.0"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
+    "@types/node": "^22.10.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.10",
+    "zod": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
