@@ -5,24 +5,27 @@ A retried MCP tool call can re-execute a side effect (double charge, duplicate
 ticket, etc.). This has been checked against the current landscape and is a
 real, unclaimed gap:
 
-- **MCP core spec**: SEP-1686 explicitly states idempotency "applies to all
-  MCP messages" but defers it to "a dedicated proposal" for "a general
-  mechanism for message idempotency across the protocol." That proposal has
-  not shipped as of the 2026-07-28 spec release. There is an `idempotentHint`
-  tool annotation, but it's a static declaration ("this tool happens to be
-  idempotent"), not an enforcement mechanism.
+- **MCP core spec**: SEP-1686 ("Tasks", Final, Oct 2025) adds an idempotency
+  mechanism, but scoped narrowly to task creation — a client-generated task ID
+  lets the server reject a duplicate with an error, so a retried
+  task-augmented request can't spawn a second task. It says nothing about an
+  ordinary `tools/call`, which is the common case (most tool calls aren't
+  tasks). There is also an `idempotentHint` tool annotation, but it's a static
+  declaration ("this tool happens to be idempotent"), not an enforcement
+  mechanism — nothing in the protocol checks it or acts on it.
 - **Existing OSS MCP gateways** (IBM/mcp-context-forge, microsoft/mcp-gateway,
   MikkoParkkola/mcp-gateway, aws/mcp-proxy-for-aws): ship auth, rate limiting,
   observability, and in one case circuit breakers. None ship idempotency-key
   deduplication of tool calls.
-- **Closest prior art**: an arXiv paper (2605.10555, May 2026) describes
-  caller-supplied idempotency keys for tool calls, but as a proprietary,
-  company-internal feature baked into a custom tool runtime requiring every
-  tool to be redesigned around a different paradigm — not open source, not a
-  drop-in proxy for existing MCP servers.
 - **DIY precedent**: found blog-post-level Redis middleware snippets solving
   this per-project, for tools a team already owns. No packaged, reusable,
   transport-level version exists.
+
+  (An earlier draft of this doc cited an arXiv paper as "closest prior art"
+  describing caller-supplied idempotency keys for tool calls. That citation
+  was checked against the actual paper and was wrong — the paper exists but
+  covers a different topic entirely. Removed rather than replaced with an
+  unverified substitute.)
 
 The gap, specifically: an open-source, MCP-transport-aware proxy that adds
 idempotency-key deduplication generically, in front of *any* existing,
